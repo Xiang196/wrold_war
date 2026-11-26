@@ -10,6 +10,10 @@ A two-player, rock-paper-scissors-driven turn-based strategy game. The goal is t
 This repository now contains a **playable V1.0.0 prototype**: the RPS turn engine, console UI, AI, and three modes are wired together.
 The formal test suite, save/load, and country skills are not implemented yet; `make test` only covers the basic CLI contract.
 
+## Background
+
+In honor of my middle school days, I turned the fun game we played during class breaks into a computer-playable version. 唔（（
+
 ## Corrections in this round
 
 The previous design misunderstood combat and occupation. The corrected rules are:
