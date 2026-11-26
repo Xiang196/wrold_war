@@ -1,0 +1,6 @@
+# Store text files with LF endings and check them out with LF everywhere.
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.yml text eol=lf
+Makefile text eol=lf

@@ -1,0 +1,44 @@
+# .clang-tidy
+---
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  clang-diagnostic-*,
+  cppcoreguidelines-*,
+  google-*,
+  hicpp-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -misc-predictable-rand,
+  -misc-use-internal-linkage,
+  -cert-err33-c,
+  -cert-err34-c,
+  -cert-msc30-c,
+  -cert-msc32-c,
+  -cert-msc50-cpp,
+  -cert-msc51-cpp
+
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*'
+
+CheckOptions:
+  - key: readability-function-size.LineThreshold
+    value: '50'
+  - key: readability-identifier-length.MinimumParameterNameLength
+    value: '2'
+  - key: readability-identifier-length.MinimumLoopCounterNameLength
+    value: '1'
+  - key: readability-identifier-length.IgnoredParameterNames
+    value: '^(fd|fp|rc|id|ip|pc|n)$'
+  - key: readability-identifier-length.IgnoredVariableNames
+    value: '^(fd|fp|rc|id|ip|pc|n)$'
+  - key: readability-identifier-length.IgnoredLoopCounterNames
+    value: '^(i|j|k|n)$'
+...

@@ -1,0 +1,20 @@
+# Build output
+/build/
+*.o
+*.obj
+*.exe
+/wroldwar
+
+# Editor and IDE state
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Local tooling
+compile_commands.json
+.cache/

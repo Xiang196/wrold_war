@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: build and smoke test (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain versions
+        run: |
+          ${{ matrix.compiler }} --version | head -n 1
+          make --version | head -n 1
+
+      - name: Build with warnings as errors
+        run: make CXX="${{ matrix.compiler }}" CXXFLAGS="-std=c++17 -Wall -Wextra -Wpedantic -Werror -O2"
+
+      - name: Run smoke tests
+        run: make test
+
+  sanitizers:
+    name: ASan and UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with ASan and UBSan
+        run: >-
+          make CXX=clang++
+          CXXFLAGS="-std=c++17 -Wall -Wextra -Wpedantic -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+
+      - name: Run smoke tests
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: make test
+
+  ascii:
+    name: sources are pure ASCII
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check every tracked file except Markdown
+        shell: bash
+        run: |
+          set -uo pipefail
+          bad=0
+          while IFS= read -r file; do
+            case "$file" in
+              *.md) continue ;;
+            esac
+            if LC_ALL=C grep -nP '[^\x00-\x7F]' "$file"; then
+              bad=1
+            fi
+          done < <(git ls-files)
+          if [ "$bad" -eq 0 ]; then
+            echo "OK: all non-Markdown files are pure ASCII"
+          fi
+          exit "$bad"
