@@ -12,7 +12,7 @@ The formal test suite, save/load, and country skills are not implemented yet; `m
 
 ## Background
 
-In honor of my middle school days, I turned the fun game we played during class breaks into a computer-playable version. 唔（（
+In honor of my middle school days, I turned the fun game we played during class breaks into a computer-playable version.
 
 ## Corrections in this round
 
