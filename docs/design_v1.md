@@ -37,7 +37,7 @@
 - `GameState` 的动作原语：建国、帮建国、移动、攻击、占领、建军、工业革命。
 - `Action`：合法动作枚举、执行和可读描述。
 - `Rps`：石头/剪刀/布、平局、赢家。
-- `Console`：棋盘、RPS 输入、编号动作菜单、退出。
+- `Console`：棋盘、RPS 输入、两级动作向导、退出。
 - `Controller`：`HumanController` / `AiController`。
 - `GameEngine`：RPS 回合循环、每轮一个动作、动作上限、debug 校验、结果。
 - 三种模式：`pvp`、`pvai`、`aivai`；`--debug` 输出详细状态。
@@ -258,7 +258,7 @@ P1 第一次赢只能建国；从 P1 第二次赢开始、到 P2 第一次赢之
 | `GameMap` | 顶点表、邻接表、国家列表、公海 id | `getTerritory`、`areAdjacent`、`getNeighborIds`、`validate` |
 | `GameState` | 地图、两名玩家、胜者 | `found`、`helpFound`、`moveArmies`、`attack`、`occupy`、`recruit`、`industrialize`、`validate` |
 | `Action` | 类型、目标/源、数量 | 工厂方法、getter、`operator==` |
-| `Console` | 输入/输出指针、debug、quit | `renderState`、`promptRps`、`promptAction`、`print*` |
+| `Console` | 输入/输出指针、debug、quit | `renderState`、`promptRps`、`promptAction`（两级向导）、`print*` |
 | `PlayerController` | 抽象接口 | `isHuman`、`chooseRps`、`chooseAction` |
 | `HumanController` | `Console` 指针 | 委托控制台输入 |
 | `AiController` | RNG 指针 | 随机 RPS、启发式动作评分 |
@@ -356,7 +356,7 @@ make clean
 `compile_flags.txt` 给 clangd/编辑器提供 `-xc++`、`-std=c++17` 和 `-Iinclude`；`-xc++` 让 `.h` 按 C++ 解析，而不是按 C 头文件解析。如果仍报找不到 `GameMap.h`，重启语言服务器或重新打开窗口。
 
 - C++17；`g++`；`-Wall -Wextra -Wpedantic`。
-- `pvp` 两位玩家输入 RPS 和编号动作；`pvai` 人类/AI 对战；`aivai` 自动对局。
+- `pvp` 两位玩家输入 RPS，赢家通过两级动作向导选择动作；`pvai` 人类/AI 对战；`aivai` 自动对局。
 - `--debug` 打印完整棋盘、RPS 选择、合法动作数，并在每个动作后跑 `validate`。
 - `q` 在 RPS/动作提示处退出；`--max-actions` 防止卡死。
 
@@ -385,7 +385,7 @@ make clean
 - `GameMap`：5 国 + 公海、邻接、校验。
 - `GameState`：7 个动作原语、总数/领土数、胜负、校验、重置。
 - `Action` / `Rps`：合法动作枚举、动作执行/描述、RPS 判定。
-- `Console` / `Controller`：棋盘、输入、编号动作菜单、人类/AI 控制器。
+- `Console` / `Controller`：棋盘、输入、两级动作向导、人类/AI 控制器。
 - `GameEngine`：RPS 回合循环、每轮一个动作、动作上限、debug 校验。
 - 三种模式：`pvp`、`pvai`、`aivai`；AI 启发式评分。
 - `Makefile`、README（中/英）、Changelog。

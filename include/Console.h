@@ -5,9 +5,12 @@
 #include "GameState.h"
 #include "Rps.h"
 
+#include <cstdint>
 #include <iostream>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace wroldwar {
@@ -19,8 +22,9 @@ class Console {
   void renderState(const GameState& state) const;
 
   [[nodiscard]] RpsChoice promptRps(PlayerId player);
-  [[nodiscard]] Action promptAction(PlayerId player, const std::vector<Action>& actions,
-                                    const GameMap& map);
+  [[nodiscard]] std::optional<Action> promptAction(PlayerId player,
+                                                   const std::vector<Action>& actions,
+                                                   const GameMap& map);
 
   void printRpsRound(PlayerId first, RpsChoice firstChoice, PlayerId second,
                      RpsChoice secondChoice, PlayerId winner) const;
@@ -33,6 +37,24 @@ class Console {
   [[nodiscard]] bool isDebug() const;
 
  private:
+  enum class PromptStatus : std::uint8_t {
+    Selected,
+    Back,
+    Quit,
+  };
+
+  struct PromptResult {
+    PromptStatus status = PromptStatus::Quit;
+    int value = -1;
+  };
+
+  [[nodiscard]] PromptResult promptActionType(
+      PlayerId player, const std::vector<std::pair<ActionType, int>>& options);
+  [[nodiscard]] PromptResult promptTerritory(PlayerId player, std::string_view title,
+                                             const std::vector<int>& territoryIds,
+                                             const GameMap& map);
+  [[nodiscard]] PromptResult promptCount(PlayerId player, const std::vector<int>& counts);
+
   bool readLine(std::string& line);
 
   std::istream* input_;

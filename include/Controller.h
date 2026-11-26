@@ -6,6 +6,7 @@
 #include "GameState.h"
 #include "Rps.h"
 
+#include <optional>
 #include <random>
 #include <vector>
 
@@ -22,8 +23,8 @@ class PlayerController {
 
   [[nodiscard]] virtual bool isHuman() const = 0;
   [[nodiscard]] virtual RpsChoice chooseRps(const GameState& state, PlayerId player) = 0;
-  [[nodiscard]] virtual Action chooseAction(const GameState& state, PlayerId player,
-                                            const std::vector<Action>& actions) = 0;
+  [[nodiscard]] virtual std::optional<Action> chooseAction(
+      const GameState& state, PlayerId player, const std::vector<Action>& actions) = 0;
 };
 
 class HumanController final : public PlayerController {
@@ -32,8 +33,8 @@ class HumanController final : public PlayerController {
 
   [[nodiscard]] bool isHuman() const override;
   [[nodiscard]] RpsChoice chooseRps(const GameState& state, PlayerId player) override;
-  [[nodiscard]] Action chooseAction(const GameState& state, PlayerId player,
-                                    const std::vector<Action>& actions) override;
+  [[nodiscard]] std::optional<Action> chooseAction(const GameState& state, PlayerId player,
+                                                   const std::vector<Action>& actions) override;
 
  private:
   Console* console_;
@@ -45,8 +46,8 @@ class AiController final : public PlayerController {
 
   [[nodiscard]] bool isHuman() const override;
   [[nodiscard]] RpsChoice chooseRps(const GameState& state, PlayerId player) override;
-  [[nodiscard]] Action chooseAction(const GameState& state, PlayerId player,
-                                    const std::vector<Action>& actions) override;
+  [[nodiscard]] std::optional<Action> chooseAction(const GameState& state, PlayerId player,
+                                                   const std::vector<Action>& actions) override;
 
  private:
   std::mt19937* rng_;

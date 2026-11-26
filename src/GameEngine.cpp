@@ -5,6 +5,7 @@
 #include "Types.h"
 
 #include <cstddef>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -78,15 +79,16 @@ bool GameEngine::playTurn() {
     console_->printDebug("Legal actions: " + std::to_string(actions.size()));
   }
 
-  const Action action = controllerFor(actor).chooseAction(state_, actor, actions);
-  if (console_->shouldQuit()) {
+  const std::optional<Action> action =
+      controllerFor(actor).chooseAction(state_, actor, actions);
+  if (console_->shouldQuit() || !action) {
     return false;
   }
-  if (!applyAction(state_, actor, action)) {
+  if (!applyAction(state_, actor, *action)) {
     console_->printMessage("Action failed; draw.");
     return false;
   }
-  console_->printAction(actor, action, state_.getMap());
+  console_->printAction(actor, *action, state_.getMap());
   ++actionCount_;
 
   if (console_->isDebug()) {

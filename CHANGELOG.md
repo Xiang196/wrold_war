@@ -5,6 +5,28 @@ Current version: 1.0.0.
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### 中文
+
+#### 变更
+
+- 人类动作输入改为两级向导：先选动作类型，再按需选择起点、目标或数量。
+- 只展示当前合法的类型和目标；移动/攻击的数量用范围输入，`a` 表示全部。
+- 动作提示支持 `b` 返回上一步、`q` 退出和 EOF 安全退出。
+- 不再把同一个移动/攻击的每个数量都平铺成一行。
+- 冒烟测试补充向导路径：建国、移动、攻击、返回、非法输入、向导内退出/EOF。
+
+### English
+
+#### Changed
+
+- Human action input is now a two-level wizard: choose an action type, then a source, target, or count as needed.
+- Only currently legal types and targets are shown; move/attack counts use a range prompt, with `a` for the maximum.
+- The action prompt supports `b` (back one step), `q` (quit), and safe EOF handling.
+- No longer lists every count variant of the same move/attack as a separate row.
+- Smoke tests now cover wizard paths: found, move, attack, back, invalid input, and quit/EOF inside the wizard.
+
 ## [1.0.0] - 2026-11-26
 
 ### 中文

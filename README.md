@@ -51,7 +51,7 @@
 - `GameState`：建国、帮建国、移动、攻击、占领、建军、工业革命、胜负、校验、重置。
 - `Action`：枚举全部合法动作、执行动作、生成可读描述。
 - `Rps`：石头/剪刀/布、平局判定、赢家判定。
-- `Console`：棋盘渲染、RPS 输入、编号动作菜单、退出。
+- `Console`：棋盘渲染、RPS 输入、两级动作向导、退出。
 - `Controller`：`HumanController` 和 `AiController`。
 - `GameEngine`：RPS 回合循环、每轮一个动作、最多动作数、debug 校验、结果输出。
 - 三种模式：`pvp`、`pvai`、`aivai`。
@@ -101,12 +101,13 @@ GitHub Actions 会在 `g++` 和 `clang++` 下以 `-Werror` 构建，并额外运
 
 ## 模式与操作
 
-- `pvp`：同一终端热座，两位玩家轮流输入 RPS；赢家从编号动作列表里选一个动作。
+- `pvp`：同一终端热座，两位玩家轮流输入 RPS；赢家先选动作类型，再按需选择起点、目标或数量。
 - `pvai`：默认 P1 人类、P2 AI；`--human 2` 换成 P1 AI、P2 人类。
 - `aivai`：两个 AI 自动对局；用 `--seed N` 复现同一局。
 - `--debug`：每轮打印完整棋盘、双方 RPS 选择、合法动作数，并在每个动作后跑 `validate`。
 
 RPS 输入：`1=Rock`、`2=Scissors`、`3=Paper`；平局自动重来。
+动作向导只显示当前合法的类型和目标；数量提示处输入 `a` 表示全部，`b` 返回上一步。
 在 RPS 或动作提示处输入 `q` 可退出；输入结束（EOF）也会安全退出。
 `--max-actions` 是防卡死上限，达到时判平局。
 

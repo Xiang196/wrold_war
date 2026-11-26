@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 
@@ -112,8 +113,8 @@ RpsChoice HumanController::chooseRps(const GameState& state, PlayerId player) {
   return console_->promptRps(player);
 }
 
-Action HumanController::chooseAction(const GameState& state, PlayerId player,
-                                     const std::vector<Action>& actions) {
+std::optional<Action> HumanController::chooseAction(const GameState& state, PlayerId player,
+                                                    const std::vector<Action>& actions) {
   return console_->promptAction(player, actions, state.getMap());
 }
 
@@ -129,8 +130,8 @@ RpsChoice AiController::chooseRps(const GameState& state, PlayerId player) {
   return static_cast<RpsChoice>(distribution(*rng_));
 }
 
-Action AiController::chooseAction(const GameState& state, PlayerId player,
-                                  const std::vector<Action>& actions) {
+std::optional<Action> AiController::chooseAction(const GameState& state, PlayerId player,
+                                                 const std::vector<Action>& actions) {
   if (actions.empty()) {
     throw std::logic_error("No legal actions for AI");
   }

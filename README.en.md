@@ -52,7 +52,7 @@ Implemented:
 - `GameState`: found, help-found, move, attack, occupy, recruit, industrialize, victory, validation, reset.
 - `Action`: legal-action enumeration, application, and readable descriptions.
 - `Rps`: rock/scissors/paper choices, ties, and winner resolution.
-- `Console`: board rendering, RPS prompts, numbered action menu, quit handling.
+- `Console`: board rendering, RPS prompts, two-level action wizard, quit handling.
 - `Controller`: `HumanController` and `AiController`.
 - `GameEngine`: RPS loop, one action per turn, action limit, debug validation, result reporting.
 - Three modes: `pvp`, `pvai`, `aivai`.
@@ -102,12 +102,13 @@ If clangd still reports `'GameMap.h' file not found`, restart the language serve
 
 ## Modes and controls
 
-- `pvp`: local hotseat; both players enter RPS choices, and the winner picks one action from a numbered list.
+- `pvp`: local hotseat; both players enter RPS choices, and the winner first picks an action type, then a source, target, or count as needed.
 - `pvai`: P1 is human and P2 is AI by default; `--human 2` makes P1 AI and P2 human.
 - `aivai`: two AIs play automatically; use `--seed N` to reproduce a match.
 - `--debug`: print the full board, both RPS choices, legal-action count, and run `validate` after every action.
 
 RPS input: `1=Rock`, `2=Scissors`, `3=Paper`; ties are re-thrown.
+The action wizard only shows currently legal types and targets; enter `a` at a count prompt to select the maximum, and `b` to go back one step.
 Enter `q` at an RPS or action prompt to quit; end of input (EOF) also exits safely.
 `--max-actions` is a draw guard against stalled games.
 
